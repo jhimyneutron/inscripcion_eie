@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Preinscripción - Curso Intensivo</title>
+    <style>
+        /* --- ESTILOS GENERALES Y FONDO --- */
+        body {
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #f4d03f 100%);
+            margin: 0;
+            padding: 0;
+            perspective: 1000px; 
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto; 
+            background: rgba(255, 255, 255, 0.92);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            text-align: center; 
+            color: #003366;
+            margin-bottom: 10px;
+        }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #333; font-weight: bold; }
+        input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px;
+        }
+        input[type="file"] { width: 100%; padding: 10px 0; border: 1px solid #ccc; border-radius: 5px; background-color: #f9f9f9; }
+        .radio-group label { display: inline-block; margin-right: 20px; font-weight: normal; }
+        button {
+            width: 100%; padding: 15px; background-color: #003366; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; font-weight: bold; transition: background-color 0.3s ease;
+        }
+        button:hover { background-color: #ffd700; color: #003366; }
+        .header-logo { text-align: center; margin-bottom: 20px; }
+        .header-logo img {
+            width: 150px; height: auto; animation: spin3d 8s linear infinite; transform-style: preserve-3d;
+        }
+        @keyframes spin3d { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+        #imagePreview { margin-top: 10px; text-align: center; }
+        #imagePreview img { max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-logo">
+            <img src="https://z-cdn-media.chatglm.cn/files/1ffb379b-d80c-4d71-a711-2e5c2ecb457b.png?auth_key=1866083146-3997886dcc6a437a9b40dc661a0dc5bb-0-0275547957148ae45117b858ce2e57f0" alt="Logo Escuela de Idiomas del Ejército">
+        </div>
+
+        <h1>Formulario de Preinscripción</h1>
+        <p>Completa los siguientes datos para inscribirte en el curso intensivo.</p>
+
+        <form action="https://script.google.com/macros/s/AKfycbyFKipQjz6z2uNnXSV01dofnjMBOAXIJQcPqtzlsiRbYpLmWrPPYh474Crsac1bm-zK/exec" method="POST" enctype="multipart/form-data" target="_self">
+            
+            <div class="form-group"><label for="nombres">Nombres:</label><input type="text" id="nombres" name="nombres" required></div>
+            <div class="form-group"><label for="apellido_paterno">Apellido Paterno:</label><input type="text" id="apellido_paterno" name="apellido_paterno" required></div>
+            <div class="form-group"><label for="apellido_materno">Apellido Materno:</label><input type="text" id="apellido_materno" name="apellido_materno" required></div>
+            <div class="form-group"><label for="correo_electronico">Correo Electrónico:</label><input type="email" id="correo_electronico" name="correo_electronico" required></div>
+            <div class="form-group"><label for="cedula_identidad">Cédula de Identidad:</label><input type="text" id="cedula_identidad" name="cedula_identidad" required></div>
+            <div class="form-group"><label for="direccion_actual">Dirección Actual:</label><input type="text" id="direccion_actual" name="direccion_actual" required></div>
+            <div class="form-group"><label for="telefono">Teléfono:</label><input type="tel" id="telefono" name="telefono" required></div>
+            <div class="form-group"><label for="telefono_de_emergencia">Teléfono de Emergencia:</label><input type="tel" id="telefono_de_emergencia" name="telefono_de_emergencia" required></div>
+            <div class="form-group">
+                <label for="curso_intensivo">Curso Intensivo:</label>
+                <select id="curso_intensivo" name="curso_intensivo" required><option value="">Selecciona una opción</option><option value="Inglés">Inglés</option></select>
+            </div>
+            <div class="form-group">
+                <label>Modalidad:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="modalidad" value="Presencial" required> Presencial</label>
+                    <label><input type="radio" name="modalidad" value="Virtual" required> Virtual</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="horario">Horario:</label>
+                <select id="horario" name="horario" required disabled><option value="">Primero selecciona una modalidad</option></select>
+            </div>
+            <div class="form-group"><label for="comentarios">Comentarios o Sugerencias:</label><textarea id="comentarios" name="comentarios" rows="4" placeholder="Escribe aquí cualquier comentario o sugerencia..."></textarea></div>
+            <div class="form-group">
+                <label for="fileUpload">Subir Cédula de Identidad:</label>
+                <input type="file" id="fileUpload" name="fileUpload" accept="image/*,.pdf" capture="environment" required>
+                <div id="imagePreview"></div>
+            </div>
+            <button type="submit">Enviar Preinscripción</button>
+        </form>
+    </div>
+
+    <script>
+        const modalidadRadios = document.querySelectorAll('input[name="modalidad"]');
+        const horarioSelect = document.getElementById('horario');
+        modalidadRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                horarioSelect.innerHTML = ''; horarioSelect.disabled = false;
+                const defaultOption = document.createElement('option'); defaultOption.value = ''; defaultOption.textContent = 'Selecciona un horario'; horarioSelect.add(defaultOption);
+                if (radio.value === 'Presencial') {
+                    const optionManana = document.createElement('option'); optionManana.value = 'Mañana (08:00 a 12:00)'; optionManana.textContent = 'Mañana (08:00 a 12:00)'; horarioSelect.add(optionManana);
+                } else if (radio.value === 'Virtual') {
+                    const optionManana = document.createElement('option'); optionManana.value = 'Mañana (08:00 a 12:00)'; optionManana.textContent = 'Mañana (08:00 a 12:00)'; horarioSelect.add(optionManana);
+                    const optionNoche = document.createElement('option'); optionNoche.value = 'Noche (17:00 a 21:00)'; optionNoche.textContent = 'Noche (17:00 a 21:00)'; horarioSelect.add(optionNoche);
+                }
+            });
+        });
+        const fileInput = document.getElementById('fileUpload'); const imagePreview = document.getElementById('imagePreview');
+        fileInput.addEventListener('change', function(event) {
+            imagePreview.innerHTML = ''; const file = event.target.files[0];
+            if (file) { const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (file.type.startsWith('image/')) { imagePreview.innerHTML = `<img src="${e.target.result}" alt="Vista previa de la cédula">`; }
+                    else { imagePreview.innerHTML = `<p>Archivo seleccionado: ${file.name}</p>`; }
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
